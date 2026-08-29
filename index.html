@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#123f3d" />
+<title>The Living Axis — Recovery, Mobility & Therapeutic Bodywork</title>
+<meta name="description" content="A premium therapeutic wellness concept focused on recovery, mobility, nervous system care, and restorative touch." />
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap');
+
+:root{
+  --teal:#123f3d;
+  --teal-2:#0c302f;
+  --euca:#78947f;
+  --euca-soft:#a9bcae;
+  --ivory:#f4efe4;
+  --cream:#fbf8f1;
+  --espresso:#352821;
+  --ink:#15211f;
+  --muted:#65736e;
+  --line:rgba(21,33,31,.12);
+  --glass:rgba(255,255,255,.58);
+  --shadow:0 24px 80px rgba(15,45,42,.13);
+  --radius:28px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"DM Sans",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 15% 10%, rgba(120,148,127,.23), transparent 29%),
+    radial-gradient(circle at 88% 16%, rgba(18,63,61,.10), transparent 24%),
+    linear-gradient(180deg,var(--cream),var(--ivory));
+  overflow-x:hidden;
+}
+
+body:before{
+  content:"";
+  position:fixed; inset:0;
+  pointer-events:none; z-index:-1;
+  background-image:linear-gradient(rgba(21,33,31,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(21,33,31,.025) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:linear-gradient(to bottom,black,transparent 70%);
+}
+
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+img{display:block;width:100%;height:100%;object-fit:cover}
+
+.shell{width:min(1180px,calc(100% - 40px));margin:auto}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:8px 12px;border-radius:999px;
+  border:1px solid rgba(18,63,61,.12);
+  background:rgba(255,255,255,.48);
+  backdrop-filter:blur(16px);
+  font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--teal);
+}
+.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--euca)}
+.section{padding:105px 0}
+.section-title{
+  margin:18px 0 0;
+  font-family:"Manrope",sans-serif;
+  font-size:clamp(42px,6vw,82px);
+  line-height:.96;letter-spacing:-.055em;
+  max-width:950px;
+}
+.section-copy{font-size:17px;line-height:1.75;color:var(--muted);max-width:620px}
+.muted{color:var(--muted)}
+
+nav{
+  position:fixed;z-index:50;left:50%;top:18px;transform:translateX(-50%);
+  width:min(1080px,calc(100% - 28px));
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 12px 10px 18px;
+  border:1px solid rgba(255,255,255,.62);
+  background:rgba(247,244,235,.68);
+  backdrop-filter:blur(22px) saturate(130%);
+  border-radius:22px;
+  box-shadow:0 14px 45px rgba(28,50,46,.08);
+}
+.brand{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:-.02em}
+.mark{
+  width:34px;height:34px;border-radius:50%;
+  border:1px solid rgba(18,63,61,.3);
+  position:relative;background:linear-gradient(145deg,rgba(120,148,127,.26),rgba(255,255,255,.4));
+}
+.mark:before,.mark:after{
+  content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(45deg);
+  border:1px solid var(--teal);border-radius:50%;
+}
+.mark:before{width:18px;height:27px}
+.mark:after{width:27px;height:18px}
+.navlinks{display:flex;gap:26px;align-items:center;font-size:14px;color:#42514d}
+.navlinks a:hover{color:var(--teal)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:48px;padding:0 20px;border-radius:999px;
+  border:1px solid transparent;cursor:pointer;
+  transition:transform .28s ease,box-shadow .28s ease,background .28s ease;
+  will-change:transform;
+}
+.btn-primary{background:var(--teal);color:#fff;box-shadow:0 12px 30px rgba(18,63,61,.22)}
+.btn-primary:hover{box-shadow:0 16px 38px rgba(18,63,61,.30)}
+.btn-ghost{background:rgba(255,255,255,.55);border-color:rgba(18,63,61,.12);color:var(--teal)}
+
+.hero{
+  min-height:100svh;display:flex;align-items:center;padding:130px 0 55px;
+}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
+.hero h1{
+  font-family:"Manrope",sans-serif;
+  font-size:clamp(62px,8.7vw,132px);
+  line-height:.82;letter-spacing:-.07em;margin:22px 0 28px;
+  color:var(--teal-2);
+}
+.hero h1 span{display:block;color:var(--euca)}
+.hero-lead{font-size:19px;line-height:1.65;max-width:650px;color:#52615c}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.hero-note{margin-top:28px;font-size:13px;color:#7a8581}
+
+.visual{
+  min-height:650px;position:relative;
+}
+.hero-card{
+  position:absolute;inset:0 0 42px 20px;border-radius:38px;overflow:hidden;
+  background:
+    linear-gradient(180deg,rgba(8,43,41,.08),rgba(8,43,41,.28)),
+    url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1400&q=85') center/cover;
+  box-shadow:var(--shadow);
+}
+.hero-card:after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 55%,rgba(10,39,37,.65));
+}
+.floating{
+  position:absolute;left:-18px;bottom:0;width:58%;z-index:4;
+  border-radius:26px;padding:22px;
+  background:rgba(247,244,235,.76);backdrop-filter:blur(24px);
+  border:1px solid rgba(255,255,255,.72);
+  box-shadow:0 20px 55px rgba(31,48,44,.13);
+}
+.floating b{display:block;font-size:15px;margin-bottom:8px}
+.floating p{margin:0;font-size:13px;color:#5c6a66;line-height:1.55}
+.axis-orbit{
+  position:absolute;right:-18px;top:38px;width:115px;height:115px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.55);z-index:3;
+  backdrop-filter:blur(13px);background:rgba(255,255,255,.13);
+  display:grid;place-items:center;color:#fff;font-size:11px;letter-spacing:.15em;text-transform:uppercase;text-align:center;
+}
+
+.bento{
+  display:grid;grid-template-columns:1.1fr .9fr .9fr;grid-auto-rows:minmax(240px,auto);gap:16px;margin-top:48px
+}
+.card{
+  border:1px solid rgba(18,63,61,.10);
+  border-radius:var(--radius);padding:30px;
+  background:rgba(255,255,255,.48);
+  backdrop-filter:blur(18px);
+  overflow:hidden;position:relative;
+}
+.card.dark{background:var(--teal);color:#fff;border-color:transparent}
+.card.tall{grid-row:span 2}
+.card.wide{grid-column:span 2}
+.card h3{font:600 30px/1.05 "Manrope";letter-spacing:-.04em;margin:18px 0 12px}
+.card p{line-height:1.6;color:#687570;margin:0}
+.card.dark p{color:rgba(255,255,255,.7)}
+.kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--euca)}
+.card.dark .kicker{color:#b6cbbb}
+.num{font:500 72px/1 "Manrope";letter-spacing:-.07em;color:rgba(18,63,61,.12);position:absolute;right:22px;top:16px}
+.card.dark .num{color:rgba(255,255,255,.10)}
+.photo-card{
+  min-height:520px;padding:0;
+  background:url('https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=1100&q=85') center/cover;
+}
+.photo-card:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(9,42,39,.72))}
+.photo-card .overlay{position:absolute;left:28px;right:28px;bottom:28px;color:#fff;z-index:2}
+.photo-card .overlay p{color:rgba(255,255,255,.76)}
+
+.marquee{
+  overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:19px 0;margin:20px 0 0;
+}
+.marquee-track{display:flex;gap:36px;width:max-content;animation:marquee 28s linear infinite}
+.marquee span{font:600 13px/1 "DM Sans";letter-spacing:.12em;text-transform:uppercase;color:#697670}
+.marquee i{width:5px;height:5px;background:var(--euca);border-radius:50%;display:inline-block;align-self:center}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+.loved-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:42px}
+.service{
+  min-height:380px;display:flex;flex-direction:column;justify-content:space-between;
+  background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.42));
+}
+.service .pill{display:inline-flex;width:max-content;padding:7px 10px;border-radius:999px;background:rgba(120,148,127,.13);color:var(--teal);font-size:12px;font-weight:700}
+.service h3{font-size:34px}
+.service-arrow{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line)}
+.pending{
+  margin-top:16px;padding:13px 15px;border-radius:14px;
+  background:rgba(53,40,33,.05);border:1px dashed rgba(53,40,33,.18);
+  font-size:12px;line-height:1.5;color:#756a63;
+}
+
+.manifesto{
+  background:var(--espresso);color:#fff;border-radius:42px;padding:64px;margin-top:40px;position:relative;overflow:hidden;
+}
+.manifesto:after{
+  content:"";position:absolute;width:420px;height:420px;border-radius:50%;right:-140px;top:-150px;
+  border:1px solid rgba(255,255,255,.12);box-shadow:0 0 0 60px rgba(255,255,255,.025),0 0 0 120px rgba(255,255,255,.02);
+}
+.manifesto blockquote{
+  font:500 clamp(38px,5vw,72px)/1.05 "Manrope";letter-spacing:-.05em;margin:0;max-width:980px;
+}
+.manifesto p{color:rgba(255,255,255,.62);max-width:600px;line-height:1.7;margin:26px 0 0}
+
+.atmosphere-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:46px}
+.atmo-photo{min-height:560px;border-radius:32px;overflow:hidden;position:relative}
+.atmo-photo.one{background:url('https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=1300&q=85') center/cover}
+.atmo-photo.two{background:
+linear-gradient(180deg,transparent 15%,rgba(13,47,44,.2)),
+url('https://images.unsplash.com/photo-1596178060810-72f53ce9a65c?auto=format&fit=crop&w=1300&q=85') center/cover}
+.atmo-tag{position:absolute;left:22px;bottom:22px;background:rgba(250,247,239,.78);backdrop-filter:blur(18px);padding:12px 15px;border-radius:999px;font-size:13px}
+
+.review-wall{
+  display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-top:44px
+}
+.quote-card{min-height:350px;display:flex;flex-direction:column;justify-content:space-between}
+.quote-mark{font:600 72px/1 Georgia;color:rgba(18,63,61,.14)}
+.quote-card q{font:500 28px/1.35 "Manrope";letter-spacing:-.03em}
+.review-placeholder{font-size:12px;color:#80746d;margin-top:20px}
+.metric{display:grid;place-items:center;text-align:center;background:var(--euca);color:#fff}
+.metric strong{font:600 86px/1 "Manrope";letter-spacing:-.07em}
+.metric span{opacity:.78}
+
+.contact{
+  display:grid;grid-template-columns:1.05fr .95fr;gap:16px;margin-top:45px
+}
+.contact-main{background:var(--teal);color:#fff;padding:44px}
+.contact-main h3{font:600 50px/1 "Manrope";letter-spacing:-.05em;margin:18px 0}
+.contact-main p{color:rgba(255,255,255,.68);line-height:1.65;max-width:480px}
+.contact-side{display:grid;gap:16px}
+.mini{min-height:190px}
+.mini h4{font:600 22px/1.1 "Manrope";margin:9px 0}
+.mini p{font-size:14px}
+
+footer{padding:40px 0 120px;border-top:1px solid var(--line);color:#71807b;font-size:13px}
+.footer-row{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}
+
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+.mobile-book{
+  display:none;position:fixed;z-index:60;left:14px;right:14px;bottom:14px;
+  min-height:56px;background:var(--teal);color:#fff;border-radius:18px;
+  align-items:center;justify-content:center;font-weight:700;
+  box-shadow:0 15px 45px rgba(12,48,47,.30)
+}
+
+
+.future-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;margin-top:44px}
+.future-card{min-height:420px;display:flex;flex-direction:column;justify-content:space-between}
+.future-card.primary{background:linear-gradient(145deg,var(--teal),#0d302f);color:#fff}
+.future-card.primary p{color:rgba(255,255,255,.68)}
+.future-card.secondary{background:linear-gradient(145deg,rgba(255,255,255,.68),rgba(169,188,174,.28))}
+.future-lockup{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.coming-badge{display:inline-flex;width:max-content;padding:8px 11px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);font-size:12px;font-weight:700}
+.future-card.secondary .coming-badge{background:rgba(18,63,61,.07);border-color:rgba(18,63,61,.10);color:var(--teal)}
+.future-card h3{font:600 clamp(40px,5vw,66px)/.96 "Manrope";letter-spacing:-.055em;margin:18px 0}
+.future-list{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}
+.future-list span{padding:8px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.16);font-size:12px}
+.future-card.secondary .future-list span{border-color:rgba(18,63,61,.12)}
+@media(max-width:900px){.future-grid{grid-template-columns:1fr}.future-card{min-height:340px}}
+
+@media(max-width:900px){
+  .navlinks{display:none}
+  .hero{padding-top:120px}
+  .hero-grid,.contact,.review-wall,.atmosphere-grid{grid-template-columns:1fr}
+  .visual{min-height:560px;margin-top:8px}
+  .hero-card{inset:0 0 38px 0}
+  .bento{grid-template-columns:1fr 1fr}
+  .card.tall{grid-row:span 1}
+  .card.wide{grid-column:span 2}
+  .loved-grid{grid-template-columns:1fr}
+  .service{min-height:280px}
+  .mobile-book{display:flex}
+}
+@media(max-width:620px){
+  .shell{width:min(100% - 24px,1180px)}
+  nav{top:10px}
+  .hero h1{font-size:clamp(58px,19vw,88px)}
+  .section{padding:78px 0}
+  .bento{grid-template-columns:1fr}
+  .card.wide{grid-column:span 1}
+  .photo-card{min-height:430px}
+  .manifesto{padding:34px 26px;border-radius:30px}
+  .floating{left:12px;width:78%}
+  .axis-orbit{right:10px}
+  .section-title{font-size:clamp(42px,14vw,65px)}
+}
+</style>
+</head>
+
+<body>
+<nav>
+  <a href="#top" class="brand"><span class="mark"></span><span>The Living Axis</span></a>
+  <div class="navlinks">
+    <a href="#approach">Approach</a>
+    <a href="#services">Services</a>
+    <a href="#experience">Experience</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <a href="#book" class="btn btn-primary magnetic">Book a Session <span>↗</span></a>
+</nav>
+
+<main id="top">
+<section class="hero">
+  <div class="shell hero-grid">
+    <div>
+      <span class="eyebrow reveal">Recovery · Mobility · Nervous System Care</span>
+      <h1 class="reveal">Return to<br><span>your axis.</span></h1>
+      <p class="hero-lead reveal">Therapeutic bodywork designed to help you move better, recover with intention, and feel more at home in your body—without the clichés of a traditional spa experience.</p>
+      <div class="hero-actions reveal">
+        <a class="btn btn-primary magnetic" href="#book">Book Your Session <span>↗</span></a>
+        <a class="btn btn-ghost magnetic" href="#approach">Explore the Approach</a>
+      </div>
+      <p class="hero-note reveal">Private and mobile sessions · Service-area details available at booking</p>
+    </div>
+    <div class="visual reveal">
+      <div class="hero-card parallax"></div>
+      <div class="axis-orbit">The<br>Living<br>Axis</div>
+      <div class="floating">
+        <b>Restorative by design.</b>
+        <p>High-touch care that bridges therapeutic precision with a calm, deeply considered client experience.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Recovery</span><i></i><span>Mobility</span><i></i><span>Therapeutic Touch</span><i></i><span>Nervous System Care</span><i></i><span>Private Sessions</span><i></i><span>Intentional Wellness</span><i></i>
+    <span>Recovery</span><i></i><span>Mobility</span><i></i><span>Therapeutic Touch</span><i></i><span>Nervous System Care</span><i></i><span>Private Sessions</span><i></i><span>Intentional Wellness</span><i></i>
+  </div>
+</div>
+
+<section class="section" id="approach">
+  <div class="shell">
+    <span class="eyebrow reveal">The Living Axis Approach</span>
+    <h2 class="section-title reveal">Not spa. Not clinical. A more human middle ground.</h2>
+    <p class="section-copy reveal">The Living Axis is conceived as an elevated therapeutic wellness experience: grounded enough to feel restorative, precise enough to support recovery and mobility, and personal enough to make care feel genuinely cared for.</p>
+
+    <div class="bento">
+      <article class="card dark tall reveal">
+        <span class="kicker">01 · Recovery</span><span class="num">01</span>
+        <h3>Care that helps your body come back online.</h3>
+        <p>For the accumulated load of training, work, travel, stress, and everyday life. Sessions are positioned around recovery—not indulgence.</p>
+      </article>
+
+      <article class="card reveal">
+        <span class="kicker">02 · Mobility</span><span class="num">02</span>
+        <h3>Move with less resistance.</h3>
+        <p>A bodywork experience built around how you feel in motion, not only how you feel lying on a table.</p>
+      </article>
+
+      <article class="card reveal">
+        <span class="kicker">03 · Regulation</span><span class="num">03</span>
+        <h3>Downshift the system.</h3>
+        <p>Calming, restorative care that makes space for the nervous system to settle without turning the experience into a conventional spa ritual.</p>
+      </article>
+
+      <article class="card photo-card wide reveal">
+        <div class="overlay">
+          <span class="kicker">Therapeutic touch</span>
+          <h3>Intentional, attentive, personal.</h3>
+          <p>The experience should feel premium because of the quality of care—not because of decoration.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="shell">
+    <span class="eyebrow reveal">Most Loved by Our Guests</span>
+    <h2 class="section-title reveal">The care clients come back for.</h2>
+    <p class="section-copy reveal">Prototype content below is based only on the client brief. Once Google Reviews or another review source is supplied, this section should automatically rank and rewrite itself from verified customer feedback.</p>
+
+    <div class="loved-grid">
+      <article class="card service reveal">
+        <div>
+          <span class="pill">Signature concept</span>
+          <h3>Recovery Bodywork</h3>
+          <p>Targeted therapeutic touch framed around recovery, body awareness, and feeling restored after physical or mental load.</p>
+        </div>
+        <span class="service-arrow">↗</span>
+      </article>
+      <article class="card service reveal">
+        <div>
+          <span class="pill">Signature concept</span>
+          <h3>Mobility-Focused Care</h3>
+          <p>A movement-conscious bodywork experience intended to complement the client’s mobility and recovery goals.</p>
+        </div>
+        <span class="service-arrow">↗</span>
+      </article>
+      <article class="card service reveal">
+        <div>
+          <span class="pill">Signature concept</span>
+          <h3>Private / Mobile Sessions</h3>
+          <p>A more personal care experience designed to bring The Living Axis into a private setting within supported service areas.</p>
+        </div>
+        <span class="service-arrow">↗</span>
+      </article>
+    </div>
+
+    <div class="pending reveal"><strong>Review integrity note:</strong> No Google Reviews, customer quotes, staff names, star rating, or source URL were included in the supplied data. This prototype intentionally avoids presenting any of the service cards above as proven popularity rankings.</div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="shell">
+    <div class="manifesto reveal">
+      <span class="eyebrow" style="color:#d7e3d9;border-color:rgba(255,255,255,.15);background:rgba(255,255,255,.05)">The Brand Idea</span>
+      <blockquote>“Luxury should feel like attention—not excess.”</blockquote>
+      <p>The visual language is quiet, tactile, architectural and gender-neutral: deep teal for richness, espresso for weight, eucalyptus for restoration, and warm ivory for breathing room.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="experience">
+  <div class="shell">
+    <span class="eyebrow reveal">The Atmosphere</span>
+    <h2 class="section-title reveal">Grounded. Restorative. Quietly elevated.</h2>
+    <p class="section-copy reveal">These atmosphere cues come from the client’s stated brand direction—not from reviews. The photography deliberately avoids stereotypical candles-and-robes spa imagery.</p>
+    <div class="atmosphere-grid">
+      <div class="atmo-photo one parallax reveal"><span class="atmo-tag">Calm without cliché</span></div>
+      <div class="atmo-photo two parallax reveal"><span class="atmo-tag">Therapeutic, not clinical</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="shell">
+    <span class="eyebrow reveal">Wall of Love</span>
+    <h2 class="section-title reveal">Trust should be earned, then shown.</h2>
+    <div class="review-wall">
+      <article class="card quote-card reveal">
+        <div class="quote-mark">“</div>
+        <q>Your real English-language Google Review will appear here once review data is provided.</q>
+        <div class="review-placeholder">No testimonial has been fabricated for this prototype.</div>
+      </article>
+      <article class="card metric reveal">
+        <div>
+          <strong>—</strong><br>
+          <span>Google rating pending verified source</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+<section class="section" id="future">
+  <div class="shell">
+    <span class="eyebrow reveal">The Living Axis · Next Chapter</span>
+    <h2 class="section-title reveal">Built as a brand, not just a booking page.</h2>
+    <p class="section-copy reveal">The first version focuses on services. The site architecture leaves space for future Living Axis apparel, recovery tools, and wellness products so the brand can expand without needing a redesign from scratch.</p>
+
+    <div class="future-grid">
+      <article class="card future-card primary reveal">
+        <div>
+          <span class="coming-badge">Coming Soon</span>
+          <h3>The Living Axis Shop</h3>
+          <p>A future home for considered products that extend the brand beyond the treatment room—designed around recovery, movement, ritual, and everyday wellbeing.</p>
+          <div class="future-list"><span>Apparel</span><span>Recovery Essentials</span><span>Wellness Goods</span></div>
+        </div>
+        <div class="future-lockup"><span class="mark" style="width:30px;height:30px;border-color:rgba(255,255,255,.35)"></span>One brand ecosystem</div>
+      </article>
+
+      <article class="card future-card secondary reveal">
+        <div>
+          <span class="coming-badge">Future Expansion</span>
+          <h3>Designed to grow cleanly.</h3>
+          <p>The navigation, content hierarchy, and visual system are intentionally broad enough to support commerce later while keeping services central today.</p>
+        </div>
+        <div class="future-list"><span>Services</span><span>Shop</span><span>Journal</span><span>Brand Stories</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="shell">
+    <span class="eyebrow reveal">Before Your Session</span>
+    <h2 class="section-title reveal">Clear information creates an easier yes.</h2>
+    <div class="bento">
+      <article class="card reveal">
+        <span class="kicker">Mobile / Private</span>
+        <h3>Where do you travel?</h3>
+        <p>Service-area details should be clearly listed here once the client confirms exact cities, travel radius, and any mobile-session fees.</p>
+      </article>
+      <article class="card reveal">
+        <span class="kicker">Booking</span>
+        <h3>How do I reserve?</h3>
+        <p>The production site can connect directly to the preferred booking platform, with persistent access from mobile.</p>
+      </article>
+      <article class="card reveal">
+        <span class="kicker">Policies</span>
+        <h3>What should I know?</h3>
+        <p>Cancellation, lateness, payment, intake, contraindications, and mobile-session policies should be surfaced before checkout.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="book">
+  <div class="shell">
+    <span class="eyebrow reveal">Contact & Booking</span>
+    <h2 class="section-title reveal">Make space to feel better.</h2>
+
+    <div class="contact">
+      <article class="card contact-main reveal">
+        <span class="kicker" style="color:#b8cebd">Start here</span>
+        <h3>Book The Living Axis.</h3>
+        <p>Choose a session, review service-area details, and reserve a time. This prototype uses placeholder actions until the client’s actual booking and contact links are supplied.</p>
+        <div class="hero-actions">
+          <a class="btn magnetic" href="#" onclick="alert('Connect the client’s actual booking URL here.');return false;" style="background:#fff;color:var(--teal)">Book a Session ↗</a>
+          <a class="btn magnetic" href="#" onclick="alert('Connect WhatsApp once the client’s business number is supplied.');return false;" style="border:1px solid rgba(255,255,255,.25);color:#fff">WhatsApp</a>
+        </div>
+      </article>
+
+      <div class="contact-side">
+        <article class="card mini reveal">
+          <span class="kicker">Service Area</span>
+          <h4>Private & mobile care</h4>
+          <p>Add the actual cities, neighborhoods, radius, or travel policy here.</p>
+        </article>
+        <article class="card mini reveal">
+          <span class="kicker">Built to grow</span>
+          <h4>Services today. A brand tomorrow.</h4>
+          <p>The architecture anticipates future Living Axis apparel, recovery products, and wellness goods under the same master brand.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="shell footer-row">
+    <div>© 2026 The Living Axis · Concept Prototype</div>
+    <div>Recovery · Mobility · Nervous System Care · Therapeutic Touch</div>
+  </div>
+</footer>
+
+<a class="mobile-book magnetic" href="#book">Book a Session ↗</a>
+
+<script>
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      const siblings = [...entry.target.parentElement.querySelectorAll('.reveal')];
+      const idx = Math.max(0,siblings.indexOf(entry.target));
+      entry.target.style.transitionDelay = (idx % 6) * 0.1 + 's';
+      entry.target.classList.add('in');
+      observer.unobserve(entry.target);
+    }
+  })
+},{threshold:.14});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+document.querySelectorAll('.magnetic').forEach(btn=>{
+  btn.addEventListener('mousemove',e=>{
+    if(innerWidth < 900) return;
+    const r=btn.getBoundingClientRect();
+    const x=(e.clientX-r.left-r.width/2)*.13;
+    const y=(e.clientY-r.top-r.height/2)*.13;
+    btn.style.transform=`translate(${x}px,${y}px)`;
+  });
+  btn.addEventListener('mouseleave',()=>btn.style.transform='');
+});
+
+let raf;
+window.addEventListener('scroll',()=>{
+  cancelAnimationFrame(raf);
+  raf=requestAnimationFrame(()=>{
+    const y=window.scrollY;
+    document.querySelectorAll('.parallax').forEach((el,i)=>{
+      const rect=el.getBoundingClientRect();
+      if(rect.bottom>0 && rect.top<innerHeight){
+        const shift=(rect.top-innerHeight/2)*-.025;
+        el.style.backgroundPosition=`center calc(50% + ${shift}px)`;
+      }
+    });
+  })
+},{passive:true});
+</script>
+</body>
+</html>
